@@ -1,0 +1,32 @@
+Design Document: TPT Relay
+Project Name: TPT Relay (Open-Source SCADA & Substation Automation)
+Industry: Power Grid & Critical Infrastructure
+Status: Phase 1 Design / Pre-Alpha
+1. Executive Summary
+Your tpt-power-utility manages the billing and customer side of electricity. But the physical grid—substations, transformers, circuit breakers—is controlled by proprietary SCADA systems from Siemens and GE that cost $1M+ per substation.
+TPT Relay is a NERC CIP compliant, memory-safe substation automation system written in Rust. It implements IEC 61850 and DNP3 protocols, reads sensor data from the grid, and physically controls breakers to prevent cascading blackouts.
+2. System Architecture
+Core Components:
+Protocol Stack: Native implementations of IEC 61850 (GOOSE messaging for substation events), DNP3 (for utility comms), and Modbus TCP (for legacy devices).
+Real-Time Control Engine: Load Frequency Control (LFC) and Automatic Generation Control (AGC) loops that keep the grid at exactly 50/60Hz.
+Protective Relay Logic: Overcurrent, undervoltage, and differential protection algorithms that trip breakers in under 20ms to prevent equipment damage.
+Self-Healing Grid Logic: Automatically detects faults and re-routes power through alternative lines without human intervention.
+Target Tech Stack:
+Language: Rust (bare-metal, deterministic)
+RTOS: VxWorks or QNX (for hard real-time guarantees)
+Protocols: iec61850 crate (custom implementation), dnp3 crate
+Hardware: Industrial PCs with serial/ethernet interfaces, or ARM-based RTUs
+3. The TPT Fulcrum Strategy
+You use your existing tpt-power-utility outage management logic as the foundation.
+Phase 1: Write the IEC 61850 protocol stack in Rust.
+Phase 2: Point TPT Fulcrum at your TypeScript power-flow analysis logic. Extract the grid topology equations into a Knowledge Graph. Generate optimized Rust for real-time state estimation.
+Phase 3: Deploy on a Raspberry Pi in a real substation. Run hardware-in-the-loop tests with actual breakers.
+Phase 4: Pursue NERC CIP certification. Rust's memory safety makes the cybersecurity audit trivial.
+4. Integration with TPT Ecosystem
+tpt-power-utility (Business): Billing, customer portals, smart meter data.
+TPT Relay (Physical): Substation control, breaker tripping, grid protection.
+Communication: Relay sends real-time grid state to tpt-power-utility via MQTT over cellular.
+5. The Market Disruption
+Municipal Utilities: Can automate their substations for $5,000 instead of $1M.
+Developing Nations: Can build modern grids without buying proprietary Siemens hardware.
+Renewable Energy: Solar/wind farms can use TPT Relay to stabilize the grid without paying Emerson $500k for a DCS cabinet.
