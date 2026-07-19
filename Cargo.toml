@@ -24,6 +24,7 @@ description = "Open-source, memory-safe substation automation system (NERC CIP t
 [workspace.dependencies]
 tpt-relay-common = { path = "crates/common" }
 tpt-relay-protection = { path = "crates/protection" }
+tpt-relay-control = { path = "crates/control" }
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

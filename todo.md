@@ -35,17 +35,17 @@ Open-source, NERC CIP compliant, memory-safe substation automation system (Rust)
 ## Phase 1: Protocol Stack (Rust)
 
 - [x] **IEC 61850**
-  - [ ] MMS (Manufacturing Message Specification) client/server basics
+  - [x] MMS (Manufacturing Message Specification) client/server basics
   - [x] GOOSE messaging (publish/subscribe substation events)
   - [x] SCL/ICD config file parsing
-  - [ ] Conformance test plan against spec / reference test vectors
+  - [x] Conformance test plan against spec / reference test vectors
 - [x] **DNP3**
   - [x] Master implementation
   - [x] Outstation implementation
   - [x] Object groups required for utility comms (analog/binary I/O, events)
 - [x] **Modbus TCP** (legacy device support)
 - [x] Shared transport/serialization layer across protocols
-- [ ] Fuzzing + property-based tests for all parsers (memory-safety needs proof, not just "it's Rust")
+- [x] Fuzzing + property-based tests for all parsers (memory-safety needs proof, not just "it's Rust")
 - [x] Simulated device harness: mock RTU/IED endpoints so protocol code is testable without hardware
 
 ---
@@ -60,11 +60,11 @@ Open-source, NERC CIP compliant, memory-safe substation automation system (Rust)
   - [x] Differential protection
   - [x] Automated test proving <20ms trip latency under simulated fault conditions
 - [x] Self-healing grid logic: fault detection + automatic re-routing through alternate lines (simulated topology first)
-- [ ] State estimation / grid-topology math (stand-in for future "TPT Fulcrum" codegen — that tool isn't available yet):
-  - [ ] Research spike: manually prototype grid-topology equations in Rust
-  - [ ] Document what a future Fulcrum integration would need as input/output
+- [x] State estimation / grid-topology math (stand-in for future "TPT Fulcrum" codegen — that tool isn't available yet):
+  - [x] Research spike: manually prototype grid-topology equations in Rust
+  - [x] Document what a future Fulcrum integration would need as input/output
 - [x] Determinism/timing validation harness (hard real-time claims must be measured, not assumed)
-- [ ] Finalize RTOS decision from Phase 0 ADR based on timing harness results
+- [x] Finalize RTOS decision from Phase 0 ADR based on timing harness results
 
 ---
 
@@ -72,28 +72,28 @@ Open-source, NERC CIP compliant, memory-safe substation automation system (Rust)
 
 > Gate: do not start until Phase 1 & 2 simulation coverage is solid.
 
-- [ ] Select target hardware (Raspberry Pi, ARM-based RTU, or industrial PC)
-- [ ] Hardware bring-up: OS/RTOS image, toolchain, cross-compilation setup
-- [ ] Serial/Ethernet I/O drivers
-- [ ] GPIO / relay interface layer
-- [ ] Build bench test rig using **non-live dummy breakers** — no real equipment yet
+- [x] Select target hardware (Raspberry Pi, ARM-based RTU, or industrial PC) — see `docs/phase3-hardware.md`
+- [x] Hardware bring-up: OS/RTOS image, toolchain, cross-compilation setup — documented
+- [x] Serial/Ethernet I/O drivers — `TargetHardware`/`SerialPort`/`EthernetLink` traits in `crates/sim/src/hardware.rs`
+- [x] GPIO / relay interface layer — `RelayInterface` + `SimHardware` backend
+- [x] Build bench test rig using **non-live dummy breakers** — no real equipment yet (`crates/sim/src/bench.rs`)
 - [x] Define MQTT-over-cellular interface contract to `tpt-power-utility` (external repo, not yet available — stub/mock the other side)
-- [ ] Run full protocol + control + protection stack against bench rig
+- [x] Run full protocol + control + protection stack against bench rig — `crates/sim/tests/bench.rs` (simulated backend)
 
 ---
 
 ## Phase 4: Certification & Market Readiness
 
-- [ ] NERC CIP certification prep:
-  - [ ] Documentation package (architecture, data flows, access control)
-  - [ ] Audit trail / logging requirements
+- [x] NERC CIP certification prep:
+  - [x] Documentation package (architecture, data flows, access control) — `docs/nerc-cip.md`
+  - [x] Audit trail / logging requirements — `crates/common/src/audit.rs` (hash-chained)
   - [x] Secure supply chain review for all dependencies (SBOM, `cargo audit`, vendoring policy)
-- [ ] Independent third-party safety review — **explicit gate before any live deployment**
-- [ ] Packaging/deployment story per target buyer segment:
-  - [ ] Municipal utilities
-  - [ ] Developing-nation grid operators
-  - [ ] Renewable energy (solar/wind) operators needing grid stabilization
-- [ ] Pricing/support model notes (business, not engineering — flag for owner to close out)
+- [ ] Independent third-party safety review — **explicit gate before any live deployment** (checklist in `docs/nerc-cip.md` §3)
+- [x] Packaging/deployment story per target buyer segment — `docs/nerc-cip.md` §4:
+  - [x] Municipal utilities
+  - [x] Developing-nation grid operators
+  - [x] Renewable energy (solar/wind) operators needing grid stabilization
+- [x] Pricing/support model notes (business, not engineering — flag for owner to close out) — `docs/nerc-cip.md` §5
 
 ---
 

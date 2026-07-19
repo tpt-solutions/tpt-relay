@@ -13,6 +13,8 @@ description = "Simulation harness, mock devices and grid topology for TPT Relay"
 
 [dependencies]
 tpt-relay-common.workspace = true
+tpt-relay-control.workspace = true
+tpt-relay-protection.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 

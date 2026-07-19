@@ -25,8 +25,8 @@ contributor sees it.
 | 0 | Project foundation (workspace, licensing, CI, ADRs) | ✅ In progress |
 | 1 | Protocol stack (IEC 61850 / DNP3 / Modbus) | ✅ Core models implemented |
 | 2 | Real-time control & protection logic | ✅ Algorithms + <20 ms trip proof |
-| 3 | Hardware-in-the-Loop (bench rig) | ⏳ Gated on Phases 1–2 |
-| 4 | NERC CIP certification & market readiness | ⏳ Gated on Phase 3 |
+| 3 | Hardware-in-the-Loop (bench rig) | 🔶 Bench rig + HIL abstraction implemented; on-device run TODO |
+| 4 | NERC CIP certification & market readiness | 🔶 Doc package + audit trail implemented; safety review is a gate |
 
 ## Workspace layout
 
@@ -69,6 +69,14 @@ See [`docs/adr/`](docs/adr/) for Architecture Decision Records:
 - [ADR-0001](docs/adr/0001-rtos-choice.md) — RTOS choice
 - [ADR-0002](docs/adr/0002-protocol-crate-strategy.md) — protocol crate strategy
 - [ADR-0003](docs/adr/0003-workspace-boundaries.md) — workspace/module boundaries
+
+## Documentation & compliance
+
+- [IEC 61850 conformance plan](docs/conformance/iec61850.md)
+- [Fuzzing & property-based testing](docs/fuzzing.md)
+- [TPT Fulcrum integration contract](docs/fulcrum-integration.md)
+- [Phase 3 hardware-in-the-Loop](docs/phase3-hardware.md)
+- [NERC CIP package, audit trail & safety gate](docs/nerc-cip.md)
 
 ## Licensing
 

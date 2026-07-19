@@ -198,6 +198,21 @@ impl Grid {
             .and_then(|e| e.breaker)
             .unwrap_or(true)
     }
+
+    /// All node ids in the topology (sorted).
+    pub fn node_ids(&self) -> Vec<NodeId> {
+        self.nodes.iter().copied().collect()
+    }
+
+    /// Type of a node, if known.
+    pub fn node_type(&self, id: NodeId) -> Option<NodeType> {
+        self.node_types.get(&id).copied()
+    }
+
+    /// All edges in the topology.
+    pub fn edges(&self) -> &[Edge] {
+        &self.edges
+    }
 }
 
 /// A breaker reconfiguration plan produced by self-healing.

@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Copyright (c) TPT Solutions
+
+[package]
+name = "tpt-relay-fuzz"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+arbitrary = { version = "1", features = ["derive"] }
+tpt-relay-common = { path = "../crates/common" }
+tpt-relay-iec61850 = { path = "../crates/iec61850" }
+tpt-relay-dnp3 = { path = "../crates/dnp3" }
+tpt-relay-modbus = { path = "../crates/modbus" }
+
+[[bin]]
+name = "parsers"
+path = "fuzz_targets/parsers.rs"
+test = false
+doc = false

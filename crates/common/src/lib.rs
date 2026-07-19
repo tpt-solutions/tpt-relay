@@ -9,11 +9,13 @@
 //! crate avoids duplicated, divergent definitions across IEC 61850 / DNP3 /
 //! Modbus implementations.
 
+pub mod audit;
 pub mod error;
 pub mod measurement;
 pub mod time;
 pub mod transport;
 
+pub use audit::{AuditCategory, AuditEvent, AuditLog};
 pub use error::{Error, Result};
 pub use measurement::{Measurement, Quality, Value};
 pub use time::Timestamp;

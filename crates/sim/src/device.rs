@@ -56,6 +56,11 @@ impl MockIed {
         self.breakers.insert(name.to_string(), s);
     }
 
+    /// Raw analog value (0.0 if absent).
+    pub fn analog(&self, name: &str) -> f64 {
+        *self.analogs.get(name).unwrap_or(&0.0)
+    }
+
     /// Read an analog point as a measurement.
     pub fn read_analog(&self, name: &str) -> Measurement {
         Measurement::new(Value::Analog(*self.analogs.get(name).unwrap_or(&0.0)))

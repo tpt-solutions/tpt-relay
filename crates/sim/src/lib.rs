@@ -12,12 +12,18 @@
 //! * **harness** — deterministic, fixed-step simulation driver used by the
 //!   integration tests and the timing harness.
 
+pub mod bench;
 pub mod device;
 pub mod grid;
+pub mod hardware;
 pub mod harness;
 pub mod mqtt_cell;
+pub mod state_estimation;
 
+pub use bench::{BenchReport, BenchRig, TRIP_BUDGET};
 pub use device::{BreakerState, MockIed};
 pub use grid::{EdgeId, Grid, NodeId, NodeType};
+pub use hardware::{Coil, RelayInterface, SimHardware, TargetHardware};
 pub use harness::SimHarness;
 pub use mqtt_cell::{GridStateReport, MockCellularLink, ProtectionEvent, UplinkMessage};
+pub use state_estimation::{EstimatorConfig, FlowMeasurement, PowerModel, StateEstimate};

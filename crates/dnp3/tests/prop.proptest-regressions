@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc a089c2612dc9cd5754050a8002ada95b1692288b9037307fe82718861bf29772 # shrinks to frag = AppFragment { function: Response, sequence: 0, objects: [] }
