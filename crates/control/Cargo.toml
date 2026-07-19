@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Copyright (c) TPT Solutions
+
+[package]
+name = "tpt-relay-control"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Real-time LFC/AGC control loops and determinism harness for TPT Relay"
+
+[dependencies]
+tpt-relay-common.workspace = true
+tpt-relay-protection.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "trip_latency"
+harness = false
+
+[lints]
+workspace = true

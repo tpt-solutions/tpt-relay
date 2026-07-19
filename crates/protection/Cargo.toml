@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Copyright (c) TPT Solutions
+
+[package]
+name = "tpt-relay-protection"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Protective relay algorithms (overcurrent, undervoltage, differential) for TPT Relay"
+
+[dependencies]
+tpt-relay-common.workspace = true
+
+[lints]
+workspace = true
